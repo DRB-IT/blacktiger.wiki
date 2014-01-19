@@ -29,13 +29,13 @@ select verify_hall_login("#45-8654","49z2esrW/gxc",@key);
  #output: true/false  
 
 **--- WRITE_CALL_LOG**  
- #Kald denne ved alle indgående opkald og hangups. Loggen er kun til debug/statistik.  
+ #Kald denne ved alle indgående opkald og hangups, også kald til numre der ikke eksisterer. Loggen er kun til debug/statistik.  
  #input: caller, callee, aktivitet (call/hangup/etc.)  
 call write_call_log("+4512345678","+4588801234","call",@key);  
  #output: intet  
 
 **--- GET_CALL_INFO**  
- #Kald ved indgående opkald: få oplyst navn, nummer og opkaldstype  
+ #Kald ved indgående opkald til en sal: få oplyst navn, nummer og opkaldstype  
  #input: telefonnummer eller SIP-konto der ringes fra; indlogget sal; tre eksempler herunder.  
 call get_call_info("#45-8654","#45-8654",@key,@e164,@name,@type);    # opkald fra sal  
 call get_call_info("+4587654321","#45-2000",@key,@e164,@name,@type); # opkald fra telefon  
