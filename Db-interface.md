@@ -56,7 +56,7 @@ set @name = "Test Testson æøå";     #lytterens navn fra webformular
 set @email = "test@testson-se.abc"; #lytterens email fra webformular  
 set @hall = "#46-67890-A";          #indlogget sal  
 call create_computer_caller(@number,@name,@email,@hall,@key);  
- # output; intet - schedule i OS opretter SIP-konto i Asterisk  
+ # output; intet - schedule i OS opretter SIP-konto i Asterisk, og sender mail.  
 
 **--- GET_SIP_CREDENTIALS**  
  # En nyoprettet computer-lytter får af en OS-schedule tilsendt en mail indeholdene en URL med parameter.  
