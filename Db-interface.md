@@ -2,25 +2,26 @@
 I telefonnumre (kendes på at de begynder med "+") skal alt andet end plus og cifre fjernes.  
 Alle telefonnumre skal begynde med "+" og landekode (d.v.s. E.164 format, men med obligatorisk plus, hvilket betyder maks. 15 cifre med plusset foran, 16 tegn i alt.)  
 SIP-konti (Voip-numre der ringes fra) kan have to former:  
- 1) Lytter: "#12345678", et anonymiseret nummer som mappes til deres telefonnummer af create_computer_caller og get_call_info. Længde 9 tegn inkl. "#".  
+ 1) Lytter: "#12345678", et anonymiseret nummer som mappes til lytterens telefonnummer af create_computer_caller og get_call_info. Længde 9 tegn inkl. "#".  
  2) Sal: "#45-1234", "#46-12345", "#298-123" (Sammensat af telefonlandekode og postnummer)  
-	Ved flere sale i samme postnummer kan salene have numre eller bogstaver fx "#45-1234-2" eller "#46-12345-B". Maks. længde 16 tegn inkl. "#". (Under nordiske forhold dog højst 11 tegn.)
+	Ved flere sale med samme postnummer sættes salens nummer eller bogstav efter, fx "#45-1234-2" eller "#46-12345-B". Maks. længde 16 tegn inkl. "#". (Under nordiske forhold dog højst 11 tegn.)
 
 **Tekstfelter**  
 Alle tekstfelter (e-mail, navn, by, kommentar) er maks. 256 tegn i UTF8-format.
 
-SQL:  
+**Al tilgang til databasen skal ske gennem nedenstående SQL-procedure og -funktioner.**
 
 **--- (DEBUG-FUNKTIONER)**  
 call DEBUG_show_call_log(@key); #Se call-loggen  
 call DEBUG_show_all_callers(@key); #Se oprettede lyttere og telefoner der har ringet ind  
 call DEBUG_show_new_accounts(); #Kø til oprettelse i Asterisk. OS-schedule tømmer tabellen efterhånden som de oprettes (schedule ikke i drift endnu).  
 call DEBUG_show_all_halls(@key); #Vis alle sale med teknisk ansvarlig  
-call create_hall("45","8000","Ålborg","2","+4588703412","Test Testesen","test@test.æøå","+4511223355","test-tekst 1 æøå","test-tekst 2 æøå","Admin",@key); #Opretter sal, til evt. admin-interface
+call create_hall("45","8000","Ålborg","2","+4588703412","Test Testesen","test@test.æøå","+4511223355","test-tekst 1 æøå","test-tekst 2 æøå","Admin",@key); #Opretter sal, til evt. admin-interface  
+call update_admin_comment("#45-1234","Admin's kommentar",@key); #Kommentar som ikke ses i salene, til evt. admin-interface.  
 
 **--- VERIFY_HALL_LOGIN**  
  #For ikke at salene skal have to forskellige set brugernavne/kodeord, bruges det samme til web som til sip  
- #input: user-id, SHA-1 hash af en streng sammensat af pw + et mellemrum + user-id  
+ #input: user-id, SHA-1 hash af en streng sammensat af pw efterfulgt af et mellemrum og user-id.  
 select verify_hall_login("#45-8654","775ef83b86a41b6f8e5b986a76f0af9bdb68e4d5",@key);  
  #output: true/false  
 
@@ -31,10 +32,9 @@ call get_hall_info("#45-8000-2",@key,@country_code,@zip,@city,@hall,@dialin,@nam
 select @country_code,@zip,@city,@hall,@dialin,@name,@email,@phone,@comment;  
  #output  
    -- om salen: telefon-landekode, postnummer, by, sal-nummer (ofte tom streng), telefonnummer  
-   -- om kontaktpersonen: navn, e-mail, telefon, kommentar  
+   -- om kontaktpersonen: navn, e-mail, telefon, kommentar (ofte tom streng)  
 
 **---UPDATE_CONTACT**  
- #(Denne procedure mangler at blive lavet - 2014-01-24 PAF)  
  #Kald denne fra den webside hvor info om kontaktpersonen kan opdateres, når ændringer skal gemmes.  
  #input: indlogget sal, kontaktpersonens navn, e-mail, mobilnummer, evt. kommentar  
 update_contact("#45-8000-1","Test Testesen","test@test.æøå","+4511223355","User comment æøå",@key);  
@@ -73,7 +73,7 @@ call create_computer_caller(@number,@name,@email,@hall,@key);
 
 **--- GET_SIP_CREDENTIALS**  
  # En nyoprettet computer-lytter får af en OS-schedule tilsendt en mail indeholdene en URL med parameter.  
- # Ved klik på URL'en bliver han på en webside bedt om at indtaste sit telefonnummer.  
+ # Ved klik på URL'en bliver han på en webside bedt om at indtaste sit telefonnummer. (Opdelt i to felter: landekode og telefonnummer. Udfyld landekode med værdi fra fra get_hall_info, dog så den kan ændres)  
  # Hvis der er match mellem URL-parameter og telefonnummer, viser en webside hans navn, telefonnummer, SIP-bruger og -kodeord.  
  # input: telefonnummer, URL-parameter  
  # OBS! telefonnummeret må ikke normaliseres i webinterfacet, da der også matches på delvist nummer (fx uden landekode) eller med skilletegn. To eksempler herunder.
