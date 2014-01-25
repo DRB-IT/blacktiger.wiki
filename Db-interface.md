@@ -20,8 +20,8 @@ call create_hall("45","8000","Ålborg","2","+4588703412","Test Testesen","test@t
 
 **--- VERIFY_HALL_LOGIN**  
  #For ikke at salene skal have to forskellige set brugernavne/kodeord, bruges det samme til web som til sip  
- #input: user-id, MD5-hash af en streng sammensat af pw + @key + user-id  
-select verify_hall_login("#45-8654","8acd52d4707807cd19c3ca6b068a29c6",@key);  
+ #input: user-id, SHA-1 hash af en streng sammensat af pw + et mellemrum + user-id  
+select verify_hall_login("#45-8654","775ef83b86a41b6f8e5b986a76f0af9bdb68e4d5",@key);  
  #output: true/false  
 
 **---GET_HALL_INFO**  
