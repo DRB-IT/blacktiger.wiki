@@ -4,7 +4,7 @@ Alle telefonnumre skal begynde med "+" og landekode (d.v.s. E.164 format, men me
 SIP-konti (Voip-numre der ringes fra) kan have to former:  
  1) Lytter: "#12345678", et anonymiseret nummer som mappes til lytterens telefonnummer af create_computer_caller og get_call_info. Længde 9 tegn inkl. "#".  
  2) Sal: "#45-1234", "#46-12345", "#298-123" (Sammensat af telefonlandekode og postnummer)  
-	Ved flere sale med samme postnummer sættes salens nummer eller bogstav efter, fx "#45-1234-2" eller "#46-12345-B". Maks. længde 16 tegn inkl. "#". (Under nordiske forhold dog højst 11 tegn.)
+	Ved flere sale med samme postnummer sættes salens nummer eller bogstav efter, fx "#45-1234-2" eller "#46-12345-B". Maks. længde 16 tegn inkl. "#". (Med nordiske postnumre dog højst 11 tegn.)
 
 **Tekstfelter**  
 Alle tekstfelter (e-mail, navn, by, kommentar) er maks. 256 tegn i UTF8-format.
@@ -14,7 +14,7 @@ Alle tekstfelter (e-mail, navn, by, kommentar) er maks. 256 tegn i UTF8-format.
 **--- (DEBUG-FUNKTIONER)**  
 call DEBUG_show_call_log(@key); #Se call-loggen  
 call DEBUG_show_all_callers(@key); #Se oprettede lyttere og telefoner der har ringet ind  
-call DEBUG_show_new_accounts(); #Kø til oprettelse i Asterisk. OS-schedule tømmer tabellen efterhånden som de oprettes (schedule ikke i drift endnu).  
+call DEBUG_show_new_accounts(); #Kø til oprettelse i Asterisk. OS-schedule tømmer tabellen efterhånden som de oprettes - inden for ét minut.  
 call DEBUG_show_all_halls(@key); #Vis alle sale med teknisk ansvarlig  
 call create_hall("45","8000","Ålborg","2","+4588703412","Test Testesen","test@test.æøå","+4511223355","test-tekst 1 æøå","test-tekst 2 æøå","Admin",@key); #Opretter sal, til evt. admin-interface  
 call update_admin_comment("#45-1234","Admin's kommentar",@key); #Kommentar som ikke ses i salene, til evt. admin-interface.  
@@ -69,7 +69,7 @@ set @name = "Test Testson æøå";     #lytterens navn fra webformular
 set @email = "test@testson-se.abc"; #lytterens email fra webformular  
 set @hall = "#46-67890-A";          #indlogget sal (kun af hensyn til debug/logning)  
 call create_computer_caller(@number,@name,@email,@hall,@key);  
- # output; intet - schedule i OS opretter SIP-konto i Asterisk, og sender mail.  
+ # output; intet - schedule i OS opretter inden for ét minut SIP-konto i Asterisk, og sender mail.  
 
 **--- GET_SIP_CREDENTIALS**  
  # En nyoprettet computer-lytter får af en OS-schedule tilsendt en mail indeholdene en URL med parameter.  
