@@ -12,7 +12,7 @@ Returns by default an array of room id's accessible by the current user. Admin u
 ['09991', '09992']
 ```
 
-### GET /rooms?mode=full
+#### GET /rooms?mode=full
 It is also possible to request full information about the rooms incl. participants in the room. The array will then contain full javascript objects of the room instead.
 
 **Example**
@@ -47,7 +47,7 @@ It is also possible to request full information about the rooms incl. participan
 }, .... ]
 ```
 
-### GET /rooms/{roomid}
+#### GET /rooms/{roomid}
 Returns an object describing general data about the meeting room including participants.
 
 **Example**
@@ -112,17 +112,17 @@ The request will always return an object that contains the servers timestamp(for
 }
 ```
 
-### POST /rooms/{roomid}/participants/{participantId}/kick
+#### POST /rooms/{roomid}/participants/{participantId}/kick
 Kicks a participant from a meeting room. This method does not return any data, but HTTP code will describe status:
 * 200: OK
 * Otherwise: Failed
 
-### POST /rooms/{roomid}/participants/{participantId}/mute
+#### POST /rooms/{roomid}/participants/{participantId}/mute
 Mutes a participant in a meeting room. This method does not return any data, but HTTP code will describe status:
 * 200: OK
 * Otherwise: Failed
 
-### POST /rooms/{roomid}/participants/{participantId}/unmute
+#### POST /rooms/{roomid}/participants/{participantId}/unmute
 Unmutes a participant in a meeting room. This method does not return any data, but HTTP code will describe status:
 * 200: OK
 * Otherwise: Failed
@@ -130,16 +130,16 @@ Unmutes a participant in a meeting room. This method does not return any data, b
 ## /reports
 This endpoint serves log information about calls made to the meeting rooms.
 
-### GET /reports
+#### GET /reports
 
 ## /phonebook
 This endpoint serves a phonebook shared among all meeting rooms.
 
-### GET /phonebook/{phoneNumber}
+#### GET /phonebook/{phoneNumber}
 
-### POST /phonebook/{phoneNumber}
+#### POST /phonebook/{phoneNumber}
 
 ## /system
 This endpoint serves general information about the system.
 
-### GET /system
+#### GET /system
