@@ -145,7 +145,7 @@ This endpoint serves general information about the system.
 #### GET /system
 Returns general information about the system. Only `Admin` users has access to this endpoint.
 
-** Example **
+**Example**
 ```javascript
 {
     cores: 24,
