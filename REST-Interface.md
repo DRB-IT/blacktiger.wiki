@@ -4,7 +4,7 @@ This page describes the REST endpoints served by blacktiger.
 ## /rooms
 This endpoint serves information about meeting rooms.
 
-### GET /rooms
+#### GET /rooms
 Returns by default an array of room id's accessible by the current user. Admin users will have access to all rooms.
 
 **Example**
