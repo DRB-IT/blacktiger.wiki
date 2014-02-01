@@ -47,6 +47,35 @@ It is also possible to request full information about the rooms incl. participan
 }, .... ]
 ```
 
+#### GET /rooms/events
+Used for retrieving events for all rooms via Long-Polling. Only Admin users can request this URL. When requesting the client can specify a timestamp to filter the events. All events since the given timestamp will be sent back immediately. 
+
+Otherwise the server will block this request until one of 2 things occur:
+1. And event occurs in the specified room.
+2. 60 seconds has passed since the request was received.
+
+The request will always return an object that contains the servers timestamp(for use in next request) and an array of events. If the request was ended before any events were available to send(60 seconds had passed), then the array will be empty.
+
+**Example Response**
+```javascript
+{
+    timestamp: 1349333576093,
+    events: [
+        {
+            type:'Join', 
+            participant: {
+                userId: 2,
+                muted: true,
+                host: false,
+                phoneNumber: 'PC-xxxxxxxx',
+                dateJoined: 1349333576093,
+                name: 'John Doe',
+                commentRequested: false
+            }
+        }
+    ]
+}
+```
 #### GET /rooms/{roomid}
 Returns an object describing general data about the meeting room including participants.
 
@@ -83,7 +112,7 @@ Returns an object describing general data about the meeting room including parti
 }
 ```
 
-### POST /rooms/{roomid}/contact
+#### POST /rooms/{roomid}/contact
 Updates the contact for the room.
 
 **Example Request**
@@ -96,7 +125,7 @@ Updates the contact for the room.
 }
 ```
 
-### GET /rooms/{roomid}/participants/events
+#### GET /rooms/{roomid}/participants/events
 Used for retrieving events via Long-Polling. When requesting the client can specify a timestamp to filter the events. All events since the given timestamp will be sent back immediately. 
 
 Otherwise the server will block this request until one of 2 things occur:
