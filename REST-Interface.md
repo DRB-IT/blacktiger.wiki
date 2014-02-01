@@ -144,7 +144,7 @@ Unmutes a participant in a meeting room. This method does not return any data, b
 ## /reports
 This endpoint serves log information about calls made to the meeting rooms.
 
-#### GET /reports/{roomid}
+#### GET /reports/{roomid}[?numbers={number1,{number2},...]
 Retrieves the reports as an array of objects describing the calls made to the meeting room within **[which period? TBD]**.
 
 **Example Response**
