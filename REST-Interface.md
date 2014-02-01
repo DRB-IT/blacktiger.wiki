@@ -192,3 +192,6 @@ Returns general information about the system. Only `Admin` users has access to t
     }
 }
 ```
+
+## /users
+
