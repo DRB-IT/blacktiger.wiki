@@ -55,10 +55,11 @@ Returns an object describing general data about the meeting room including parti
 {
     id: '09991',
     displayName: 'DK-9000-1 Aalborg, sal 2',
-    technicalSupervisor: {       
+    contact: {       
         name: 'Michael Stenner'
         phoneNumber: '+4512345678',
-        email: 'example@mail.dk'
+        email: 'example@mail.dk',
+        comment: 'I'll fix it!'
     },
     participants: [
         {
@@ -79,6 +80,19 @@ Returns an object describing general data about the meeting room including parti
             commentRequested: true
         }
     ]
+}
+```
+
+### POST /rooms/{roomid}/contact
+Updates the contact for the room.
+
+**Example Request**
+```javascript
+{
+    name: 'Michael Stenner'
+    phoneNumber: '+4512345678',
+    email: 'example@mail.dk',
+    comment: 'I'll fix it!'
 }
 ```
 
@@ -194,4 +208,18 @@ Returns general information about the system. Only `Admin` users has access to t
 ```
 
 ## /users
+The endpoint gives access to create a user and retrieve a users username and password via secure methods. The user logins can then be used for calling in via SIP.
+
+#### GET /users?key=<key-from-mail>&phoneNumber=<users phone number>
+For security purposes this method cannot list users. It can only search and find a user if the correct parameters(key & phoneNumber) are given upon the request. This method will return an array with one object if there is a match - otherwise the array will be empty.
+
+#### POST /users
+Creates a new user.
+
+**Example Request**
+{
+    phoneNumber: '+4512121212',
+    name: 'John Doe',
+    email: 'john@doe.com'
+}
 
