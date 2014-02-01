@@ -54,7 +54,7 @@ Returns an object describing general data about the meeting room including parti
 ```javascript
 {
     id: '09991',
-    displayName: 'DK-9000-1 Aalborg, sal 2',
+    name: 'DK-9000-1 Aalborg, sal 2',
     contact: {       
         name: 'Michael Stenner'
         phoneNumber: '+4512345678',
