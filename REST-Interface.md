@@ -131,6 +131,22 @@ Unmutes a participant in a meeting room. This method does not return any data, b
 This endpoint serves log information about calls made to the meeting rooms.
 
 #### GET /reports
+Retrieves the reports as an array of objects describing the calls made to the meeting rooms within the last 24 hours.
+
+**Example**
+```javascript
+[
+{
+    phoneNumber: 'PC-+4512341234',
+    name: 'John Doe',
+    numberOfCalls: 3,
+    totalDuration: 3212312,
+    firstCallTimestamp: 1387400000
+}
+]
+```
+
+#### GET /reports
 
 ## /phonebook
 This endpoint serves a phonebook shared among all meeting rooms.
