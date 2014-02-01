@@ -136,13 +136,19 @@ Retrieves the reports as an array of objects describing the calls made to the me
 **Example**
 ```javascript
 [
-{
-    phoneNumber: 'PC-+4512341234',
-    name: 'John Doe',
-    numberOfCalls: 3,
-    totalDuration: 3212312,
-    firstCallTimestamp: 1387400000
-}
+    {
+        phoneNumber: 'PC-+4512341234',
+        name: 'John Doe',
+        numberOfCalls: 3,
+        totalDuration: 3212312,
+        firstCallTimestamp: 1387400000
+    },{
+        phoneNumber: 'PC-+4543214321',
+        name: 'Jane Doe',
+        numberOfCalls:4
+        totalDuration: 2441212,
+        firstCallTimestamp: 1387400000
+    }
 ]
 ```
 
