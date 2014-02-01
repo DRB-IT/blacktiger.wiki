@@ -7,7 +7,7 @@ This endpoint serves information about meeting rooms.
 #### GET /rooms
 Returns by default an array of room id's accessible by the current user. `Admin` users will have access to all rooms.
 
-**Example**
+**Example Response**
 ```javascript
 ['09991', '09992']
 ```
@@ -15,7 +15,7 @@ Returns by default an array of room id's accessible by the current user. `Admin`
 #### GET /rooms?mode=full
 It is also possible to request full information about the rooms incl. participants in the room. The array will then contain full javascript objects of the room instead.
 
-**Example**
+**Example Response**
 ```javascript
 [{
     id: '09991',
@@ -50,7 +50,7 @@ It is also possible to request full information about the rooms incl. participan
 #### GET /rooms/{roomid}
 Returns an object describing general data about the meeting room including participants.
 
-**Example**
+**Example Response**
 ```javascript
 {
     id: '09991',
@@ -91,7 +91,7 @@ Otherwise the server will block this request until one of 2 things occur:
 
 The request will always return an object that contains the servers timestamp(for use in next request) and an array of events. If the request was ended before any events were available to send(60 seconds had passed), then the array will be empty.
 
-**Example**
+**Example Response**
 ```javascript
 {
     timestamp: 1349333576093,
@@ -133,7 +133,7 @@ This endpoint serves log information about calls made to the meeting rooms.
 #### GET /reports
 Retrieves the reports as an array of objects describing the calls made to the meeting rooms within the last 24 hours.
 
-**Example**
+**Example Response**
 ```javascript
 [
     {
@@ -158,7 +158,7 @@ This endpoint serves a phonebook shared among all meeting rooms.
 #### GET /phonebook/{phoneNumber}
 Retrieves the name related to the phoneNumber.
 
-**Example**
+**Example Response**
 ```javascript
 "John Doe"
 ```
@@ -166,7 +166,7 @@ Retrieves the name related to the phoneNumber.
 #### POST /phonebook/{phoneNumber}
 Updates the name for the given phone number.
 
-**Example Request Body**
+**Example Request**
 "Jane Doe"
 
 ## /system
