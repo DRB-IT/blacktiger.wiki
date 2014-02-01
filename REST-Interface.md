@@ -152,14 +152,22 @@ Retrieves the reports as an array of objects describing the calls made to the me
 ]
 ```
 
-#### GET /reports
-
 ## /phonebook
 This endpoint serves a phonebook shared among all meeting rooms.
 
 #### GET /phonebook/{phoneNumber}
+Retrieves the name related to the phoneNumber.
+
+**Example**
+```javascript
+"John Doe"
+```
 
 #### POST /phonebook/{phoneNumber}
+Updates the name for the given phone number.
+
+**Example Request Body**
+"Jane Doe"
 
 ## /system
 This endpoint serves general information about the system.
