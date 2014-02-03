@@ -125,7 +125,7 @@ Updates the contact for the room.
 }
 ```
 
-#### GET /rooms/{roomid}/participants/events
+#### GET /rooms/{roomid}/events
 Used for retrieving events via Long-Polling. When requesting the client can specify a timestamp to filter the events. All events since the given timestamp will be sent back immediately. 
 
 Otherwise the server will block this request until one of 2 things occur:
@@ -155,20 +155,18 @@ The request will always return an object that contains the servers timestamp(for
 }
 ```
 
-#### POST /rooms/{roomid}/participants/{participantId}/kick
+#### DELETE /rooms/{roomid}/participants/{participantId}
 Kicks a participant from a meeting room. This method does not return any data, but HTTP code will describe status:
 * 200: OK
 * Otherwise: Failed
 
-#### POST /rooms/{roomid}/participants/{participantId}/mute
-Mutes a participant in a meeting room. This method does not return any data, but HTTP code will describe status:
+#### POST /rooms/{roomid}/participants/{participantId}/muted
+Changes muteness for a participant in a meeting room. This method does not return any data, but HTTP code will describe status:
 * 200: OK
 * Otherwise: Failed
 
-#### POST /rooms/{roomid}/participants/{participantId}/unmute
-Unmutes a participant in a meeting room. This method does not return any data, but HTTP code will describe status:
-* 200: OK
-* Otherwise: Failed
+**Example Request**
+true
 
 ## /reports
 This endpoint serves log information about calls made to the meeting rooms.
