@@ -166,7 +166,9 @@ Changes muteness for a participant in a meeting room. This method does not retur
 * Otherwise: Failed
 
 **Example Request**
+```javascript
 true
+```
 
 ## /reports
 This endpoint serves log information about calls made to the meeting rooms.
