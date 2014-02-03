@@ -161,7 +161,7 @@ Kicks a participant from a meeting room. This method does not return any data, b
 * Otherwise: Failed
 
 #### POST /rooms/{roomid}/participants/{participantId}/muted
-Changes muteness for a participant in a meeting room. This method does not return any data, but HTTP code will describe status:
+Changes muteness for a participant in a meeting room by accepting a boolean value('true'/'false'). This method does not return any data, but HTTP code will describe status:
 * 200: OK
 * Otherwise: Failed
 
