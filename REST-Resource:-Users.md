@@ -7,8 +7,10 @@ For security purposes this method cannot list users. It can only search and find
 Creates a new user.
 
 **Example Request**
+```javascript
 {
     phoneNumber: '+4512121212',
     name: 'John Doe',
     email: 'john@doe.com'
 }
+```
