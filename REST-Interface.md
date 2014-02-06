@@ -1,4 +1,13 @@
-This page describes the REST endpoints served by blacktiger.
+Blacktiger serves its data via a RESTful API. Please follow the following links to learn more about each resource.
+
+It comes down to these Resource Endpoints:
+* Rooms
+* [Participants]
+* Events
+* System
+* Phonebook
+* Users
+
 
 
 ## /rooms
