@@ -1,7 +1,6 @@
-## /rooms
 This endpoint serves information about meeting rooms.
 
-#### GET /rooms
+## GET /rooms
 Returns by default an array of room id's accessible by the current user. `Admin` users will have access to all rooms. An ordinary user will typically only be able to access a single room.
 
 **Example Response**
@@ -9,7 +8,7 @@ Returns by default an array of room id's accessible by the current user. `Admin`
 ['09991', '09992']
 ```
 
-#### GET /rooms?mode=full
+## GET /rooms?mode=full
 It is also possible to request full information about the rooms. The array will then contain full javascript objects of the room instead.
 
 **Example Response**
@@ -25,7 +24,7 @@ It is also possible to request full information about the rooms. The array will 
 }, .... ]
 ```
 
-#### GET /rooms/{roomid}
+## GET /rooms/{roomid}
 Returns an object describing general data about the meeting room.
 
 **Example Response**
@@ -42,7 +41,7 @@ Returns an object describing general data about the meeting room.
 }
 ```
 
-#### POST /rooms/{roomid}
+## POST /rooms/{roomid}
 Updates the information about the room. It is not possible to change `id` or `name`.
 
 **Example Request**
