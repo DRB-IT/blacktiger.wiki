@@ -16,6 +16,7 @@ The request will always return an object that contains the servers timestamp(for
     events: [
         {
             type:'Join', 
+            room: 'DK-9000-2',
             participant: {
                 userId: 2,
                 muted: true,
