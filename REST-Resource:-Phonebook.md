@@ -1,4 +1,4 @@
-This endpoint serves a phonebook shared among all meeting rooms.
+This endpoint serves a phonebook shared among all meeting rooms. 
 
 ## GET /phonebook
 Retrieves all numbers in the phonebook. Only accessible by admin users.
