@@ -1,7 +1,7 @@
-This resource serves information about participants in a given room.
+This resource serves information about participants in a given room. Admin can work with participants in any oom, but other can only work with the rooms they have been given access to(normally just one room).
 
 ## GET /rooms/{roomid}/participants
-Retreives a list of participants in the specified room.
+Retrieves a list of participants in the specified room.
 
 **Example Response**
 ```javascript
