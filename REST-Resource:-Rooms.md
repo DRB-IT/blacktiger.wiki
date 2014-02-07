@@ -1,15 +1,7 @@
 This endpoint serves information about meeting rooms.
 
 ## GET /rooms
-Returns by default an array of room id's accessible by the current user. `Admin` users will have access to all rooms. An ordinary user will typically only be able to access a single room.
-
-**Example Response**
-```javascript
-['09991', '09992']
-```
-
-## GET /rooms?mode=full
-It is also possible to request full information about the rooms. The array will then contain full javascript objects of the room instead.
+Returns by default an array of room objects accessible by the current user. `Admin` users will have access to all rooms. An ordinary user will typically only be able to access a single room.
 
 **Example Response**
 ```javascript
