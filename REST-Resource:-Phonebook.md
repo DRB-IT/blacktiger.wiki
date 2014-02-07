@@ -1,7 +1,7 @@
-This endpoint serves a phonebook shared among all meeting rooms. 
+This endpoint serves a phonebook shared among all meeting rooms. Only accessible by users with the `ROLE_HOST` role.
 
 ## GET /phonebook
-Retrieves all numbers in the phonebook. Only accessible by admin users.
+Retrieves all numbers in the phonebook. Only accessible by users with the `ROLE_ADMIN` role..
 
 *Example Reponse
 ```javascript
