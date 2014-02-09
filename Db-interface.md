@@ -3,8 +3,8 @@ I telefonnumre (kendes på at de begynder med "+") skal alt andet end plus og ci
 Alle telefonnumre skal begynde med "+" og landekode (d.v.s. E.164 format, men med obligatorisk plus, hvilket betyder maks. 15 cifre med plusset foran, 16 tegn i alt.)  
 SIP-konti (Voip-numre der ringes fra) kan have to former:  
  1) Lytter: "#12345678", et anonymiseret nummer som mappes til lytterens telefonnummer af create_computer_caller og get_call_info. Længde 9 tegn inkl. "#".  
- 2) Sal: "#45-1234", "#46-12345", "#298-123" (Sammensat af telefonlandekode og postnummer)  
-	Ved flere sale med samme postnummer sættes salens nummer eller bogstav efter, fx "#45-1234-2" eller "#46-12345-B". Maks. længde 16 tegn inkl. "#". (Med nordiske postnumre dog højst 11 tegn.)
+ 2) Sal: "H45-1234", "H46-12345", "H298-123" (Sammensat af H for hall, telefonlandekode og postnummer)  
+	Ved flere sale med samme postnummer sættes salens nummer eller bogstav efter, fx "H45-1234-2" eller "H46-12345-B". Maks. længde 16 tegn inkl. "H". (Med nordiske postnumre dog højst 11 tegn.)
 
 **Tekstfelter**  
 Alle tekstfelter (e-mail, navn, by, kommentar) er maks. 256 tegn i UTF8-format.
@@ -17,18 +17,18 @@ call DEBUG_show_all_callers(@key); #Se oprettede lyttere og telefoner der har ri
 call DEBUG_show_new_accounts(); #Kø til oprettelse i Asterisk. OS-schedule tømmer tabellen efterhånden som de oprettes - inden for ét minut.  
 call DEBUG_show_all_halls(@key); #Vis alle sale med teknisk ansvarlig  
 call create_hall("45","8000","Ålborg","2","+4588703412","Test Testesen","test@test.æøå","+4511223355","test-tekst 1 æøå","test-tekst 2 æøå","Admin",@key); #Opretter sal, til evt. admin-interface  
-call update_admin_comment("#45-1234","Admin's kommentar",@key); #Kommentar som ikke ses i salene, til evt. admin-interface.  
+call update_admin_comment("H45-1234","Admin's kommentar",@key); #Kommentar som ikke ses i salene, til evt. admin-interface.  
 
 **--- VERIFY_HALL_LOGIN**  
  #For ikke at salene skal have to forskellige set brugernavne/kodeord, bruges det samme til web som til sip  
  #input: user-id, SHA-1 hash af en streng sammensat af pw efterfulgt af et mellemrum og user-id.  
-select verify_hall_login("#45-8654","775ef83b86a41b6f8e5b986a76f0af9bdb68e4d5",@key);  
+select verify_hall_login("H45-8654","775ef83b86a41b6f8e5b986a76f0af9bdb68e4d5",@key);  
  #output: true/false  
 
 **---GET_HALL_INFO**  
  #Kald denne for at få info om salen og kontaktpersonen til display på statussiden  
  #input: indlogget sal  
-call get_hall_info("#45-8000-2",@key,@country_code,@zip,@city,@hall,@dialin,@name,@email,@phone,@comment);  
+call get_hall_info("H45-8000-2",@key,@country_code,@zip,@city,@hall,@dialin,@name,@email,@phone,@comment);  
 select @country_code,@zip,@city,@hall,@dialin,@name,@email,@phone,@comment;  
  #output  
    -- om salen: telefon-landekode, postnummer, by, sal-nummer (ofte tom streng), telefonnummer  
@@ -37,7 +37,7 @@ select @country_code,@zip,@city,@hall,@dialin,@name,@email,@phone,@comment;
 **---UPDATE_CONTACT**  
  #Kald denne fra den webside hvor info om kontaktpersonen kan opdateres, når ændringer skal gemmes.  
  #input: indlogget sal, kontaktpersonens navn, e-mail, mobilnummer, evt. kommentar  
-update_contact("#45-8000-1","Test Testesen","test@test.æøå","+4511223355","User comment æøå",@key);  
+update_contact("H45-8000-1","Test Testesen","test@test.æøå","+4511223355","User comment æøå",@key);  
  #output: intet  
 
 **--- WRITE_CALL_LOG**  
@@ -50,16 +50,16 @@ call write_call_log("+4512345678","+4588801234","call",@key);
  #Kald ved indgående opkald til en sal: få oplyst navn, nummer og opkaldstype  
  #input: telefonnummer eller SIP-konto der ringes fra; indlogget sal; tre eksempler herunder.  
  #(Indlogget sal kun af hensyn til debug/logning.)  
-call get_call_info("#45-8654","#45-8654",@key,@e164,@name,@type);    # opkald fra sal  
-call get_call_info("+4587654321","#45-2000",@key,@e164,@name,@type); # opkald fra telefon  
-call get_call_info("#55442543","#45-8000",@key,@e164,@name,@type);   # opkald fra computer  
+call get_call_info("H45-8654","H45-8654",@key,@e164,@name,@type);    # opkald fra sal  
+call get_call_info("+4587654321","H45-2000",@key,@e164,@name,@type); # opkald fra telefon  
+call get_call_info("#55442543","H45-8000",@key,@e164,@name,@type);   # opkald fra computer  
  #output: telefonnummer, navn, type (H=hall, P=phone, C=computer, E=error)  
 select @e164,@name,@type;  
 
 **--- RENAME_CALLER**  
  #Navngiv eller omdøb lytter  
  #input: telefonnummer, navn, indlogget sal (indlogget sal kun af hensyn til debug/logning)  
-select rename_caller("+4512345678","Nyt navn her","#45-1000",@key);  
+select rename_caller("+4512345678","Nyt navn her","H45-1000",@key);  
  #output: nyt navn  
 
 **--- CREATE_COMPUTER_CALLER**  
@@ -67,7 +67,7 @@ select rename_caller("+4512345678","Nyt navn her","#45-1000",@key);
 set @number = "+46123456789";       #lytterens telefonnummer fra webformular (opdelt i to felter: landekode og telefonnummer. Udfyld landekode med værdi fra fra get_hall_info, dog så den kan ændres)  
 set @name = "Test Testson æøå";     #lytterens navn fra webformular  
 set @email = "test@testson-se.abc"; #lytterens email fra webformular  
-set @hall = "#46-67890-A";          #indlogget sal (kun af hensyn til debug/logning)  
+set @hall = "H46-67890-A";          #indlogget sal (kun af hensyn til debug/logning)  
 call create_computer_caller(@number,@name,@email,@hall,@key);  
  # output; intet - schedule i OS opretter inden for ét minut SIP-konto i Asterisk, og sender mail.  
 
