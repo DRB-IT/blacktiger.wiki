@@ -1,16 +1,16 @@
 Følgende er de AMI actions og events jeg forventer er nødvendige.
 Jeg har kun testet med direkte i AMI interfacet, og ikke i Java API'et, men blot fundet navnene i Java API'et til de same Actions og Events.
 
-### Actions:
-ConfbridgeListAction
-Måske ConfbridgeListRoomsAction? (Lister alle aktive konferencer)
-ConfbridgeMuteAction
-ConfbridgeUnmuteAction
+**Actions:**
+* ConfbridgeListAction
+* Måske ConfbridgeListRoomsAction? (Lister alle aktive konferencer)
+* ConfbridgeMuteAction
+* ConfbridgeUnmuteAction
 
-### Events:
-ConfbridgeJoinEvent
-ConfbridgeLeaveEvent
-DtmfEvent
+**Events:**
+* ConfbridgeJoinEvent
+* ConfbridgeLeaveEvent
+* DtmfEvent
 
 
 Jeg har ikke set i den gamle kode hvad du gør i dag, om du gør noget smartere, men jeg forestiller mig noget i den her stil:
