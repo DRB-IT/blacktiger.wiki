@@ -9,7 +9,7 @@ Otherwise the server will block this request until one of 2 things occur:
 
 The request will always return an object that contains the servers timestamp(for use in next request) and an array of events. If the request was ended before any events were available to send(60 seconds had passed), then the array will be empty.
 
-**Example Response**
+**Example Response - Join Event**
 ```javascript
 {
     timestamp: 1349333576093,
@@ -26,6 +26,34 @@ The request will always return an object that contains the servers timestamp(for
                 name: 'John Doe',
                 commentRequested: false
             }
+        }
+    ]
+}
+```
+
+**Example Response - CommentRequest Event**
+```javascript
+{
+    timestamp: 1349333576093,
+    events: [
+        {
+            type:'CommentRequest', 
+            room: 'DK-9000-2',
+            userId: 2
+        }
+    ]
+}
+```
+
+**Example Response - CommentRequestCancel Event**
+```javascript
+{
+    timestamp: 1349333576093,
+    events: [
+        {
+            type:'CommentRequestCancel', 
+            room: 'DK-9000-2',
+            userId: 2
         }
     ]
 }
