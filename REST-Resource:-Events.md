@@ -58,3 +58,17 @@ The request will always return an object that contains the servers timestamp(for
     ]
 }
 ```
+
+**Example Response - Leave Event**
+```javascript
+{
+    timestamp: 1349333576093,
+    events: [
+        {
+            type:'CommentRequestCancel', 
+            room: 'DK-9000-2',
+            userId: 2
+        }
+    ]
+}
+```
