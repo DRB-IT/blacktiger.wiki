@@ -7,4 +7,5 @@ It comes down to these Resource Endpoints:
 * [[System|REST-Resource:-System]]
 * [[Phonebook|REST-Resource:-Phonebook]]
 * [[Users|REST-Resource:-Users]]
+* [[Reports|REST-Resource:-Reports]]
 
