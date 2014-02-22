@@ -6,6 +6,6 @@ It comes down to these Resource Endpoints:
 * [[Events|REST-Resource:-Events]]
 * [[System|REST-Resource:-System]]
 * [[Phonebook|REST-Resource:-Phonebook]]
-* [[Users|REST-Resource:-SipAccounts]]
+* [[SipAccounts|REST-Resource:-SipAccounts]]
 * [[Reports|REST-Resource:-Reports]]
 
