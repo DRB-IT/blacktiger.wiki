@@ -28,7 +28,7 @@ Returns an object describing general data about the meeting room.
         name: 'Michael Stenner'
         phoneNumber: '+4512345678',
         email: 'example@mail.dk',
-        comment: 'I'll fix it!'
+        comment: 'I will fix it!'
     }
 }
 ```
