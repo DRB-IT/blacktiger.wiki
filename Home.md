@@ -8,7 +8,8 @@ Welcome to the blacktiger wiki!
 
 ## HTTP API
 [[REST Interface|REST-Interface]]
-[[REST Interface|REST-Interface]]
+
+[[WebSocket|WebSocket]]
 
 ##Etc.
 [[User Roles|User-Roles]]
