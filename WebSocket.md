@@ -1,0 +1,1 @@
+This page will eventually describe how to communicate via the WebSocket in order to retrieve live events from the server.
