@@ -24,5 +24,5 @@ ConfbridgeMuteAction og ConfbridgeUnmuteAction benyttes til at Mute og Unmute en
 
 DtmfEvent abonneres på som realtime vil returnere når nogen trykker på en tast på sin telefon.
 Der vil komme to DtmfEvents hver gang en person trykker på en knap. Én der indeholder parameteren "Begin" når personen trykker på knappen, og én der indeholder parameteren "End" når personen slipper knappen. Vi skal kun checke på events med parameteren "End".
-DtmfEvent returnerer også parameteren "Channel" som vi skal bruge til at matche til en bestemt lytter, og parameteren "Digit" hvor vi skal checke på om "Digit" er 1, så skal hånden rækkes op, og hvis "Digit" er 2 skal hånden rækkes ned.
+DtmfEvent returnerer også parameteren "Channel" som vi skal bruge til at matche til en bestemt lytter, og parameteren "Digit" hvor vi skal checke på om "Digit" er 1, så skal hånden rækkes op, og hvis "Digit" er 0 skal hånden rækkes ned.
 Derudover skal hånden selv tages ned efter et fast interval ligesom det ser ud til det allerede er på test-siden i dag.
