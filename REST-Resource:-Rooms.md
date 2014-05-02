@@ -6,12 +6,13 @@ Returns by default an array of room objects accessible by the current user. `Adm
 **Example Response**
 ```javascript
 [{
-    id: '09991',
-    name: 'DK-9000-1 Aalborg, sal 2',
-    contact: {       
-        name: 'Michael Stenner'
-        phoneNumber: '+4512345678',
-        email: 'example@mail.dk'
+    "id": "09991",
+    "name": "DK-9000-1 Aalborg, sal 2",
+    "contact": {       
+        "name": "Michael Stenner"
+        "phoneNumber": "+4512345678",
+        "email": "example@mail.dk",
+        "comment": "I'll fix it"
     },
     "postalCode": "9000",
     "city": "DK-9000-1 Aalborg",
@@ -27,13 +28,13 @@ Returns an object describing general data about the meeting room.
 **Example Response**
 ```javascript
 {
-    id: '09991',
-    name: 'DK-9000-1 Aalborg, sal 2',
-    contact: {       
-        name: 'Michael Stenner'
-        phoneNumber: '+4512345678',
-        email: 'example@mail.dk',
-        comment: 'I will fix it!'
+    "id": "09991",
+    "name": "DK-9000-1 Aalborg, sal 2",
+    "contact": {       
+        "name": "Michael Stenner"
+        "phoneNumber": "+4512345678",
+        "email": "example@mail.dk",
+        "comment": "I'll fix it"
     },
     "postalCode": "9000",
     "city": "DK-9000-1 Aalborg",
@@ -49,13 +50,13 @@ Updates the information about the room. It is not possible to change `id` or `na
 **Example Request**
 ```javascript
 {
-    id: '09991',
-    name: 'DK-9000-1 Aalborg, sal 2',
-    contact: {       
-        name: 'Michael Stenner'
-        phoneNumber: '+4512345678',
-        email: 'example@mail.dk',
-        comment: 'I'll fix it!'
+    "id": "09991",
+    "name": "DK-9000-1 Aalborg, sal 2",
+    "contact": {       
+        "name": "Michael Stenner"
+        "phoneNumber": "+4512345678",
+        "email": "example@mail.dk",
+        "comment": "I'll fix it"
     },
     "postalCode": "9000",
     "city": "DK-9000-1 Aalborg",
