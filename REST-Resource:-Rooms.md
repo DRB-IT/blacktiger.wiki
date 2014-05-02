@@ -7,12 +7,17 @@ Returns by default an array of room objects accessible by the current user. `Adm
 ```javascript
 [{
     id: '09991',
-    displayName: 'DK-9000-1 Aalborg, sal 2',
+    name: 'DK-9000-1 Aalborg, sal 2',
     contact: {       
         name: 'Michael Stenner'
         phoneNumber: '+4512345678',
         email: 'example@mail.dk'
-    }
+    },
+    "postalCode": "9000",
+    "city": "DK-9000-1 Aalborg",
+    "hallNumber": "sal 2",
+    "phoneNumber": "+4500000000",
+    "countryCallingCode": "45"
 }, .... ]
 ```
 
@@ -29,7 +34,12 @@ Returns an object describing general data about the meeting room.
         phoneNumber: '+4512345678',
         email: 'example@mail.dk',
         comment: 'I will fix it!'
-    }
+    },
+    "postalCode": "9000",
+    "city": "DK-9000-1 Aalborg",
+    "hallNumber": "sal 2",
+    "phoneNumber": "+4500000000",
+    "countryCallingCode": "45"
 }
 ```
 
@@ -46,6 +56,11 @@ Updates the information about the room. It is not possible to change `id` or `na
         phoneNumber: '+4512345678',
         email: 'example@mail.dk',
         comment: 'I'll fix it!'
-    }
+    },
+    "postalCode": "9000",
+    "city": "DK-9000-1 Aalborg",
+    "hallNumber": "sal 2",
+    "phoneNumber": "+4500000000",
+    "countryCallingCode": "45"
 }
 ```
