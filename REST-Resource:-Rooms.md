@@ -45,7 +45,7 @@ Returns an object describing general data about the meeting room.
 ```
 
 ## POST /rooms/{roomid}
-Updates the information about the room. It is not possible to change `id` or `name`.
+Updates the information about the room. REMARK: Only contact info can be changed. Changes to information about the room will be ignored.
 
 **Example Request**
 ```javascript
