@@ -41,7 +41,7 @@ update_contact("H45-8000-1","Test Testesen","test@test.æøå","+4511223355","Us
  #output: intet  
 
 **--- WRITE_CALL_LOG**  
- #Kald denne ved alle indgående opkald og hangups, også kald til numre der ikke eksisterer. Denne log er kun til debug/statistik.  
+ #Kald denne ved alle indgående opkald og hangups, også kald til numre der ikke eksisterer. Denne log er kun til statistik, evt. også på admin-side.  
  #input: caller, callee, aktivitet (call/hangup/etc.)  
 call write_call_log("+4512345678","+4588801234","call",@key);  
  #output: intet  
