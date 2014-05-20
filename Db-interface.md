@@ -70,7 +70,7 @@ set @number = "+46123456789";       #lytterens telefonnummer fra webformular (op
 set @name = "Test Testson æøå";     #lytterens navn fra webformular  
 set @email = "test@testson-se.abc"; #lytterens email fra webformular  
 set @hall = "H46-67890-A";          #indlogget sal (kun af hensyn til debug/logning)  
-set @mailtext = "Klik på dette link: "; #tekst der vises i emailen før linket  
+set @mailtext = "Klik på dette link: "; #tekst der vises i emailen før linket - OBS! Tekst skal være HTML-encoded og MySQL-escaped!  
 call create_computer_caller(@number,@name,@email,@hall,@mailtext,@key);  
  # output; intet - schedule i OS opretter inden for ét minut SIP-konto i Asterisk, og sender mail.  
 
