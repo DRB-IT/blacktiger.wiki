@@ -2,7 +2,7 @@
 I telefonnumre (kendes på at de begynder med "+") skal alt andet end plus og cifre fjernes.  
 Alle telefonnumre skal begynde med "+" og landekode (d.v.s. E.164 format, men med obligatorisk plus, hvilket betyder maks. 15 cifre med plusset foran, 16 tegn i alt.)  
 SIP-konti (Voip-numre der ringes fra) kan have to former:  
- 1) Lytter: "#12345678", et anonymiseret nummer som mappes til lytterens telefonnummer af create_computer_caller og get_call_info. Længde 9 tegn inkl. "#".  
+ 1) Lytter: "L12345678", et anonymiseret nummer som mappes til lytterens telefonnummer af create_computer_caller og get_call_info. Længde 9 tegn inkl. "L".  
  2) Sal: "H45-1234", "H46-12345", "H298-123" (Sammensat af H for hall, telefonlandekode og postnummer)  
 	Ved flere sale med samme postnummer sættes salens nummer eller bogstav efter, fx "H45-1234-2" eller "H46-12345-B". Maks. længde 16 tegn inkl. "H". (Med nordiske postnumre dog højst 11 tegn.)
 
@@ -52,7 +52,7 @@ call write_call_log("+4512345678","+4588801234","call",@key);
  #(Indlogget sal kun af hensyn til debug/logning.)  
 call get_call_info("H45-8654","H45-8654",@key,@e164,@name,@type);    # opkald fra sal  
 call get_call_info("+4587654321","H45-2000",@key,@e164,@name,@type); # opkald fra telefon  
-call get_call_info("#55442543","H45-8000",@key,@e164,@name,@type);   # opkald fra computer  
+call get_call_info("L55442543","H45-8000",@key,@e164,@name,@type);   # opkald fra computer  
  #output: telefonnummer, navn, type (H=hall, P=phone, C=computer, E=error)  
 select @e164,@name,@type;  
 
