@@ -85,3 +85,10 @@ call get_sip_credentials(" 12 34 56","2MDMXX",@key,@phone,@name,@sip_id,@pass);
 select @phone,@name,@sip_id,@pass;  
  # output ved match: telefonnummer, navn, sip-id, sip-pw  
  #   - ingen match: 4 x null (Webinterfacet spørger fx: "har du et andet nummer?")  
+
+**--- RECOVER_PASSWORD**  
+ # Sender mail med kode til den emailadresse der er registeret for den teknisk ansvarlige  
+ # Input: ansøgers navn, adresse, mobilnummer; salens tlf-nummer, email-subject, email-tekst  
+call recover_password("Jens Jensen","Lilleby","50403020","+4511223344","Telesal i {%1}","{%1}, {%2}, telefon {%3}, har aktiveret 'glemt kode' for salen med nummer {%4} som du er teknisk ansvarlig for.\nKoden er: {%5}\n",@key,@sip_id,@contact_phone);  
+ # output ved match på salens tlf-nummer: sip_id, den teknisk ansvarliges telefonnummer  
+ #   - ingen match: 2 x null  
