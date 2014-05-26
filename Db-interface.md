@@ -89,6 +89,6 @@ select @phone,@name,@sip_id,@pass;
 **--- RECOVER_PASSWORD**  
  # Sender mails til ansøger og til den emailadresse der er registeret for den teknisk ansvarlige  
  # Input: ansøgers navn, mobilnummer, e-mail; salens by, salens tlf-nummer, email-subject, email-tekst til teknisk ansvarlig, email-tekst til ansøger.  
-select recover_password("Jens Jensen","50403020","jensen@mail.xyz","Lilleby","+4511223344","Telesal i {%1}","{%1} har aktiveret 'glemt kode' for salen med nummer {%4} som du er teknisk ansvarlig for. Han har telefon {%2} og e-mail {%3}.\n\nKoden er: {%5}\n",@key);  
+select recover_password("Jens Jensen","50403020","jensen@mail.xyz","Lilleby","+4511223344","Telesal i {%1}","{%1} har aktiveret 'glemt kode' for salen med nummer {%4} som du er teknisk ansvarlig for. Han har telefon {%2} og e-mail {%3}.\n\nKoden er: {%5}\n","Du har aktiveret 'glemt kode' for salen med nummer {%4}. Koden er nu sendt i en e-mail til {%5}, som er den adresse der er registreret for den teknisk ansvarlige for denne sal. Han hedder {%3} og har telefon {%4}.\n\nBrugernavnet der skal bruges sammen med koden er {%2}.",@key);  
  # output ved match på salens tlf-nummer: true  
  #   - ingen match: false 
