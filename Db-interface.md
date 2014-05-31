@@ -2,7 +2,7 @@
 I telefonnumre (kendes på at de begynder med "+") skal alt andet end plus og cifre fjernes.  
 Alle telefonnumre skal begynde med "+" og landekode (d.v.s. E.164 format, men med obligatorisk plus, hvilket betyder maks. 15 cifre med plusset foran, 16 tegn i alt.)  
 SIP-konti (Voip-numre der ringes fra) kan have to former:  
- 1) Lytter: "L123456789", et anonymiseret nummer som mappes til lytterens telefonnummer af create_computer_caller og get_call_info. Længde 10 tegn inkl. "L". De første cifre efter "L" er telefonlandekode for den sal hvorfra nummeret blev oprettet.  
+ 1) Lytter: "L123456789", et anonymiseret nummer som mappes til lytterens telefonnummer af create_computer_listener og get_call_info. Længde 10 tegn inkl. "L". De første cifre efter "L" er telefonlandekode for den sal hvorfra nummeret blev oprettet.  
  2) Sal: "H45-1234", "H46-12345", "H298-123" (Sammensat af H for hall, telefonlandekode og postnummer)  
 	Ved flere sale med samme postnummer sættes salens nummer eller bogstav efter, fx "H45-1234-2" eller "H46-12345-B". Maks. længde 16 tegn inkl. "H". (Med nordiske postnumre dog højst 11 tegn.)
 
