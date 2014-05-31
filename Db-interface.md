@@ -52,7 +52,7 @@ call write_call_log("+4512345678","+4588801234","call",@key);
  #(Indlogget sal kun af hensyn til debug/logning.)  
 call get_call_info("H45-8654","H45-8654",@key,@e164,@name,@type);    # opkald fra sal  
 call get_call_info("+4587654321","H45-2000",@key,@e164,@name,@type); # opkald fra telefon  
-call get_call_info("L55442543","H45-8000",@key,@e164,@name,@type);   # opkald fra computer  
+call get_call_info("L454425431","H45-8000",@key,@e164,@name,@type);   # opkald fra computer  
  #output: telefonnummer, navn, type (H=hall, P=phone, C=computer, E=error)  
 select @e164,@name,@type;  
 
