@@ -94,7 +94,15 @@ select recover_password("Jens Jensen","50403020","jensen@mail.xyz","Lilleby","+4
  #   - ingen match: false 
 
 **--- SEARCH_HALL**  
- # Admin-funktion til at vise liste over sale og kontaktpersoner
+ # Admin-funktion til at vise liste over sale og kontaktpersoner.
  # Input: søgestreng til afgrænsning af resultat, fx "H45", "88 32" eller "Peter". En tom streng returnerer alle sale.  
-select search_hall("nummer eller tekst",@key)  
- # Output: et dato/tid-felt og otte tekstfelter for hver sal der matcher søgekriterier
+select search_hall("nummer eller tekst",@key);  
+ # Output: et dato/tid-felt og otte tekstfelter for hver sal der matcher søgekriterier  
+
+**--- UPDATE_ADMIN_COMMENT**  
+ # Admin-funktion til at ændre admin-kommentar for en sal.  
+ # Input: sip_id, kommentar  
+select update_admin_contact("H45-1234","Ikke i brug pr. 1/1-2015",@key);  
+ # Output: antal rækker opdateret, er 1 ved success, 0 ved fejl eller uændret tekst.  
+
+
