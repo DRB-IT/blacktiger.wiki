@@ -71,7 +71,7 @@ select rename_caller("+4512345678","Nyt navn her","H45-1000",@key);
 set @number = "+46123456789";       #lytterens telefonnummer fra webformular (opdelt i to felter: landekode og telefonnummer. Udfyld landekode med værdi fra fra get_hall_info, dog så den kan ændres)  
 set @name = "Test Testson æøå";     #lytterens navn fra webformular  
 set @email = "test@testson-se.abc"; #lytterens email fra webformular  
-set @hall = "H46-67890-A";          #indlogget sal (kun af hensyn til debug/logning)  
+set @hall = "H46-67890-A";          #indlogget sal (benyttes for at afgøre land)  
 set @mailtext = "Klik på\ndette link:"; #UTF8-tekst der vises i emailen før linket, "\n" er newline.  
 call create_computer_caller(@number,@name,@email,@hall,@mailtext,@key);  
  # output; intet - schedule i OS opretter inden for ét minut SIP-konto i Asterisk, og sender mail.  
