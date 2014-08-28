@@ -92,3 +92,9 @@ select @phone,@name,@sip_id,@pass;
 select recover_password("Jens Jensen","50403020","jensen@mail.xyz","Lilleby","+4511223344","Xxxsal i {%1}","{%1} har aktiveret 'glemt kode' for salen med nummer {%4} som du er teknisk ansvarlig for. Han har telefon {%2} og e-mail {%3}.\n\nKoden er: {%5}\n","Du har aktiveret 'glemt kode' for salen med nummer {%4}. Koden er nu sendt i en e-mail til {%5}, som er den adresse der er registreret for den teknisk ansvarlige for denne sal. Han hedder {%3} og har telefon {%4}.\n\nBrugernavnet der skal bruges sammen med koden er {%2}.",@key);  
  # output ved match på salens tlf-nummer: true  
  #   - ingen match: false 
+
+**--- SEARCH_HALL**
+ # Admin-funktion til at vise liste over sale og kontaktpersoner
+ # Input: søgestreng til afgrænsning af resultat, fx "H45", "88 32" eller "Peter". En tom streng returnerer alle sale.  
+select search_hall("nummer eller tekst",@key)  
+ # Output: et dato/tid-felt og otte tekstfelter for hver sal der matcher søgekriterier
