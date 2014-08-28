@@ -93,7 +93,7 @@ select recover_password("Jens Jensen","50403020","jensen@mail.xyz","Lilleby","+4
  # output ved match på salens tlf-nummer: true  
  #   - ingen match: false 
 
-**--- SEARCH_HALL**
+**--- SEARCH_HALL**  
  # Admin-funktion til at vise liste over sale og kontaktpersoner
  # Input: søgestreng til afgrænsning af resultat, fx "H45", "88 32" eller "Peter". En tom streng returnerer alle sale.  
 select search_hall("nummer eller tekst",@key)  
