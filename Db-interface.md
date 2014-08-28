@@ -42,7 +42,7 @@ update_contact("H45-8000-1","Test Testesen","test@test.æøå","+4511223355","Us
 
 **--- WRITE_CALL_LOG**  
  #Kald denne ved alle indgående opkald og hangups, også kald til numre der ikke eksisterer. Denne log er kun til statistik, evt. også på admin-side.  
- #input: caller, callee, aktivitet (call/hangup/etc.). Data skal være rå som de modtages fra AMI.  
+ #input: caller, callee, aktivitet (call/hangup/etc.). Data skal være rå som de modtages fra AMI, så det ses hvis Asterisk ikke laver korrekt normalisering.  
 call write_call_log("+4512345678","+4588801234","call",@key); -- Opkald fra telefonlytter   
 call write_call_log("L4587654321","+4588801234","call",@key); -- Opkald fra SIP-lytter  
 call write_call_log("H45-1234","+4588801234","call",@key);    -- Opkald fra sal  
