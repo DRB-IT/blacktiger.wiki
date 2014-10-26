@@ -7,21 +7,23 @@ Retrieves a list of participants in the specified room.
 ```javascript
 [
     {
-        userId: 1,
-        muted: false,
-        host: true,
-        phoneNumber: 'PC-xxxxxxxx',
-        dateJoined: 1349333576093,
-        name: 'Testsal',
-        commentRequested: false
+        "callerId": "H45-0000",
+        "channel": "SIP__1",
+        "muted": false,
+        "phoneNumber": "+4522000000",
+        "dateJoined": 1349333576093,
+        "name": "Testsal",
+        "type": "Hall",
+        "host": true
     },{
-        userId: 2,
-        muted: true,
-        host: false,
-        phoneNumber: 'PC-xxxxxxxx',
-        dateJoined: 1349333576093,
-        name: 'John Doe',
-        commentRequested: true
+        "callerId":"L00000000",
+        "channel":"SIP___L00000000-00000004",
+        "muted":true,
+        "phoneNumber":"+4599999900",
+        "dateJoined":1414353006342,
+        "name":"John Does",
+        "type":"Sip",
+        "host":false
     }
 ]
 ```
