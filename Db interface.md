@@ -68,7 +68,7 @@ select rename_caller("+4512345678","Nyt navn her","H45-1000",@key);
 
 **--- CREATE_COMPUTER_LISTENER**  
  # opret computer-lytter, udsted SIP-konto og map til telefonnummer  
-set @number = "+46123456789";       #lytterens telefonnummer fra webformular (opdelt i to felter: landekode og telefonnummer. Udfyld landekode med værdi fra fra get_hall_info, dog så den kan ændres)  
+set @number = "+46123456789";       #lytterens telefonnummer fra webformular 
 set @name = "Test Testson æøå";     #lytterens navn fra webformular  
 set @email = "test@testson-se.abc"; #lytterens email fra webformular  
 set @hall = "H46-67890-A";          #indlogget sal (benyttes for at afgøre land)  
