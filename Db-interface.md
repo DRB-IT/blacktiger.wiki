@@ -12,7 +12,7 @@ Alle tekstfelter (e-mail, navn, by, kommentar) er maks. 256 tegn i UTF8-format.
 **Al tilgang til databasen skal ske gennem nedenstående SQL-procedure og -funktioner.**
 
 **--- (DEBUG-FUNKTIONER)**  
-call DEBUG_show_call_log(@key); #Se call-loggen  
+call DEBUG_show_call_log("0",@key); #Se call-loggen for de sidste x døgn, 0 er i dag 
 call DEBUG_show_all_callers(@key); #Se oprettede lyttere og telefoner der har ringet ind  
 call DEBUG_show_new_accounts(); #Kø til oprettelse i Asterisk. OS-schedule tømmer tabellen efterhånden som de oprettes - inden for ét minut.  
 call DEBUG_show_all_halls(@key); #Vis alle sale med teknisk ansvarlig  
