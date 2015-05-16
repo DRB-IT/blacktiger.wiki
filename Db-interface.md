@@ -16,6 +16,7 @@ call DEBUG_show_call_log("0",@key); #Se call-loggen for de sidste x døgn, 0 er 
 call DEBUG_show_all_callers(@key); #Se oprettede lyttere og telefoner der har ringet ind  
 call DEBUG_show_new_accounts(); #Kø til oprettelse i Asterisk. OS-schedule tømmer tabellen efterhånden som de oprettes - inden for ét minut.  
 call DEBUG_show_all_halls(@key); #Vis alle sale med teknisk ansvarlig  
+call DEBUG_show_caller_event_log(1,@key); #Vis svar-events 1 dag tilbage  
 call create_hall("45","8000","Ålborg","2","+4588703412","Test Testesen","test@test.æøå","+4511223355","test-tekst 1 æøå","test-tekst 2 æøå","Admin",@key); #Opretter sal, til evt. admin-interface  
 call update_admin_comment("H45-1234","Admin's kommentar",@key); #Kommentar som ikke ses i salene, til evt. admin-interface.  
 
@@ -107,4 +108,9 @@ select search_hall("nummer eller tekst",@key);
 select update_admin_contact("H45-1234","Ikke i brug pr. 1/1-2015",@key);  
  # Output: antal rækker opdateret, er 1 ved success, 0 ved fejl eller uændret tekst.  
 
-
+**--- WRITE_CALLER_EVENT_LOG**  
+ # Log svar-events.  
+ # Input: salens sip-id, lytterens sip-id, event  
+call write_caller_events_log("H45-1234","+4512345678","Keypress 1",@key);  
+call write_caller_events_log("H45-1234","L123456789","Mute",@key);  
+ # Output: intet  
